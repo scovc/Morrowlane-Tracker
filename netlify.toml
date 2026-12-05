@@ -1,0 +1,10 @@
+[build]
+  publish = "."
+
+# Always serve the latest page code; the data itself is read live from the Google Sheet.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

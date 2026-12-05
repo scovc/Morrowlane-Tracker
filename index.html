@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Morrowlane Performance Monitor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="viz-root">
+    <header class="top">
+      <div>
+        <h1>Morrowlane Performance Monitor</h1>
+        <p class="sub" id="asof">Loading data from the Google Sheet…</p>
+      </div>
+      <div class="top-actions">
+        <span class="sub" id="loaded"></span>
+        <button type="button" id="refresh">Refresh data</button>
+      </div>
+    </header>
+
+    <div id="error" class="error" role="alert" hidden></div>
+
+    <main id="app" aria-busy="true">
+      <section aria-labelledby="h-goals">
+        <h2 id="h-goals">Which markets are meeting their goals</h2>
+        <p class="lede" id="goals-lede"></p>
+        <div class="card"><div class="table-wrap" id="scorecard"></div></div>
+        <p class="note">Status colors apply to the five service measures. Completed requests and site visits are shown as progress toward the 2026 goal, without a status color.</p>
+      </section>
+
+      <section aria-labelledby="h-attn">
+        <h2 id="h-attn">Which measures need attention</h2>
+        <div id="attention" class="attn-grid"></div>
+      </section>
+
+      <section aria-labelledby="h-trend">
+        <h2 id="h-trend">How performance is changing</h2>
+        <p class="lede">Monthly results by market from the Monthly Performance tab. The dashed line is the green threshold.</p>
+        <div id="trends" class="trend-grid"></div>
+      </section>
+
+      <section aria-labelledby="h-coord">
+        <h2 id="h-coord">Workplace coordinators</h2>
+        <div class="card"><div class="table-wrap" id="coordinators"></div></div>
+      </section>
+
+      <section aria-labelledby="h-key">
+        <h2 id="h-key">How status is decided</h2>
+        <div class="card"><div class="table-wrap" id="legend"></div></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      Source of truth: the Morrowlane Google Sheet. This page stores no figures; it reads the Sheet every time it loads, when you press Refresh, and every 10 minutes while open.
+    </footer>
+  </div>
+  <div id="tooltip" class="tooltip" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
